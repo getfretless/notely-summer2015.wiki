@@ -29,9 +29,8 @@ var apiKey = '$2a$10$5GO4Gw5d9Snpy.KfhHDhJesJ4XKZ7iCTJaeUO0D0Z51T586TEbUTa';
 Next, let's build out that `NotesController` that we added in the previous commit.
 
 ```javascript
-.controller('NotesController', function NotesController($scope, $http) {
-
-});
+.controller('NotesController', ['$scope', '$http', function($scope, $http) {
+}]);
 ```
 
 We gave our previously anonymous inline function a name (`NotesController`) and added two dependencies: `$scope` and `$http`.
@@ -45,21 +44,21 @@ If you don't have any notes in Nevernote yet, take a moment to add a few now.
 Now let's make an HTTP GET request to the Nevernote API by using `$http.get`.
 
 ```javascript
-.controller('NotesController', function NotesController($scope, $http) {
+
+.controller('NotesController', ['$scope', '$http', function($scope, $http) {
   $http.get(nevernoteBasePath + 'notes?api_key=' + apiKey);
-});
+}]);
 ```
 
 Let's chain a `success` callback that assigns the returned JSON data to a variable on our scope.
 
 ```javascript
-.controller('NotesController', function NotesController($scope, $http) {
+.controller('NotesController', ['$scope', '$http', function($scope, $http) {
   $http.get(nevernoteBasePath + 'notes?api_key=' + apiKey)
     .success(function(notesData) {
       $scope.notes = notesData;
-    }
-  );
-});
+    });
+}]);
 ```
 
 Let's use this controller for the sidebar by adding an `ng-controller` directive to the sidebar, and then list the titles of every note we loaded:

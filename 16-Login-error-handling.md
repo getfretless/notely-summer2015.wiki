@@ -20,7 +20,7 @@ In addition to the `success` callback, we can provide an `error` callback to han
     }).success(function(userData){
       $cookies.put('user', JSON.stringify(userData));
       user = userData;
-      _this.fetchNotes(function() {
+      self.fetchNotes(function() {
         typeof callback === 'function' && callback(user, notes);
       });
     }).error(function(userData) {

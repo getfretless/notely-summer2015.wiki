@@ -131,7 +131,7 @@ _app/app.js_
   };
 
   this.fetchApiKey = function(userData, callback) {
-    var _this = this;
+    var self = this;
     $http.post(nevernoteBasePath+'session', {
       user: {
         username: user.username,
@@ -140,7 +140,7 @@ _app/app.js_
     }).success(function(data){
       console.log('got api key');
       apiKey = data.api_key;
-      _this.fetchNotes();
+      self.fetchNotes();
       typeof callback === 'function' && callback();
     });
   };

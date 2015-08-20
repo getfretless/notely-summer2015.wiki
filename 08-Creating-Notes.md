@@ -64,7 +64,7 @@ _app/notes/notes.js_
 ```javascript
 $scope.commit = function() {
   console.log('I am submitting the form');
-}
+};
 ```
 
 If that's wired up, correctly, let's set it up to post some JSON to our API.

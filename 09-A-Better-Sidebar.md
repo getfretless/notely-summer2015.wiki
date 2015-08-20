@@ -152,11 +152,11 @@ We're going to use our trick for accessing the scope object again, so let's extr
   };
 
   this.refreshNotes = function(notes) {
-    _this.sidebarScope().notes = notes;
+    self.sidebarScope().notes = notes;
   };
 ```
 
-We again have to use `_this`, because of the way `refreshNote` is invoked.
+We again have to use `self`, because of the way `refreshNote` is invoked.
 
 Now for our new method of searching through the notes.
 
@@ -166,7 +166,7 @@ _app/notes/notes.js_
 
 ```javascript
 $scope.findNoteById = function(noteID) {
-  return $filter('filter')(_this.sidebarScope().notes, { id: noteID }, true)[0];
+  return $filter('filter')(self.sidebarScope().notes, { id: noteID }, true)[0];
 };
 ```
 
@@ -182,10 +182,10 @@ This is conceptually the same as this, where the function result is saved to a v
 
 ```javascript
 var func = $filter('filter');
-return func(_this.sidebarScope().notes, { id: noteID }, true)[0];
+return func(self.sidebarScope().notes, { id: noteID }, true)[0];
 ```
 
-Once again, we must use `_this`. Although `findNoteById` isn't itself bound to an HTML element, it is being invoked from `loadNote`, which _is_ bound to the HTML.
+Once again, we must use `self`. Although `findNoteById` isn't itself bound to an HTML element, it is being invoked from `loadNote`, which _is_ bound to the HTML.
 
 If we refresh the page and click one of the notes, we should now see the note content loaded into the form. Success!
 

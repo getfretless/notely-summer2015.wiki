@@ -5,7 +5,7 @@ Let's add an object to our scope to hold the data for a new note.
 _app/notes/notes.js_
 ```javascript
 noteApp.controller('NotesController', function NotesController($scope, NotesBackend) {
-  var _this = this;
+  var self = this;
   $scope.notes = [];
   $scope.note = {};
   // ...
@@ -29,7 +29,7 @@ Now our `$scope.note` object will stay in sync with these form fields. Now we ne
 _app/notes/notes.js_
 ```javascript
   $scope.commit = function() {
-    NotesBackend.postNote($scope.note, _this.refreshNotes);
+    NotesBackend.postNote($scope.note, self.refreshNotes);
   };
 ```
 

@@ -66,13 +66,13 @@ You can move the `$http.get` and `$http.post` calls to these new functions, almo
   };
 
   this.postNote = function(noteData) {
-    var _this = this;
+    var self = this;
     $http.post(nevernoteBasePath + 'notes', {
       api_key: apiKey,
       note: noteData
     })
     .success(function(newNoteData){
-      _this.fetchNotes();
+      self.fetchNotes();
       var sidebarScope = angular.element(document.getElementById("sidebar")).scope();
       sidebarScope.notes = notes;
     });

@@ -19,18 +19,18 @@ noteApp.service('NotesBackend', function NotesBackend($http) {
   };
 
   this.postNote = function(noteData, callback) {
-    var _this = this;
+    var self = this;
     $http.post(nevernoteBasePath + 'notes', {
       api_key: apiKey,
       note: noteData
     }).success(function(newNoteData){
-      _this.fetchNotes(callback);
+      self.fetchNotes(callback);
     });
   };
 });
 
 noteApp.controller('NotesController', function NotesController($scope, NotesBackend) {
-  var _this = this;
+  var self = this;
   $scope.notes = [];
 
   this.refreshNotes = function(notes) {
@@ -43,14 +43,14 @@ noteApp.controller('NotesController', function NotesController($scope, NotesBack
       title: 'Mega-hip title',
       body_html: 'Groovy body'
     };
-    NotesBackend.postNote(note, _this.refreshNotes);
+    NotesBackend.postNote(note, self.refreshNotes);
   };
 
   NotesBackend.fetchNotes(this.refreshNotes);
 });
 ```
 
-Notice the use of the `_this` trick, enabling us to call `fetchNotes` from inside the `success` callback within `postNote`. I also the initial fetching of notes to the end of the controller, since `refreshNotes` needs to be declared before we can pass it as the callback the `fetchNotes`.
+Notice the use of the `self` trick, enabling us to call `fetchNotes` from inside the `success` callback within `postNote`. I also the initial fetching of notes to the end of the controller, since `refreshNotes` needs to be declared before we can pass it as the callback the `fetchNotes`.
 
 This all works swimmingly with our mocked data, but we really need to get the data for new notes from our actual form. All really need to do is bind those form elements to our `$scope` with `ng-model`, so let's do that now.
 

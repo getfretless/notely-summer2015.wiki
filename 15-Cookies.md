@@ -74,7 +74,7 @@ _app/app.js_
     }).success(function(userData){
       ...
       $cookies.put('user', userData)
-      _this.fetchNotes();
+      self.fetchNotes();
 ```
 
 That will certainly fetch the notes, but it won't do anything with them afterward. Luckily, `fetchNotes` already takes a callback, so we can perform another action when it finishes. What do we want to happen when `fetchNotes` finishes? We want it to invoke the callback that was passed to `fetchApiKey`!
@@ -86,7 +86,7 @@ _app/app.js_
     }).success(function(userData){
       ...
       $cookies.put('user', userData)
-      _this.fetchNotes(function() {
+      self.fetchNotes(function() {
         typeof callback === 'function' && callback(notes);
       });
     });
@@ -138,7 +138,7 @@ noteApp.controller('NotesController', function NotesController($scope, $rootScop
   ...
   NotesBackend.fetchNotes(this.refreshNotes);
   $rootScope.$on('notesLoaded', function(ev, notes) {
-    _this.refreshNotes(notes);
+    self.refreshNotes(notes);
   });
 });
 ```
@@ -172,7 +172,7 @@ _app/app.js_
   };
 
   this.fetchUser = function(user, callback) { // instead of fetchApiKey
-    var _this = this;
+    var self = this;
     $http.post(nevernoteBasePath + 'session', {
       user: {
         username: user.username,
@@ -182,7 +182,7 @@ _app/app.js_
       apiKey = userData.api_key;
       $cookies.put('apiKey', apiKey);
       $cookies.put('user', JSON.stringify(userData)); // serialize the user hash
-      _this.fetchNotes(function() {
+      self.fetchNotes(function() {
         typeof callback === 'function' && callback(notes);
       });
     });
@@ -205,7 +205,7 @@ _app/app.js_
       api_key: user.api_key,
 ...
   this.fetchUser = function(user, callback) {
-    var _this = this;
+    var self = this;
     $http.post(nevernoteBasePath + 'session', {
       user: {
         username: user.username,
@@ -213,7 +213,7 @@ _app/app.js_
       }
     }).success(function(userData){
       $cookies.put('user', JSON.stringify(userData));
-      _this.fetchNotes(function() {
+      self.fetchNotes(function() {
         typeof callback === 'function' && callback(notes);
       });
     });

@@ -34,15 +34,15 @@ _app/notes/notes.js_
 ```javascript
   // in NotesBackend
   this.deleteNote = function(note, callback) {
-    var _this = this;
+    var self = this;
     $http.delete(nevernoteBasePath + 'notes/' + note.id + '?api_key=' + apiKey)
     .success(function(newNoteData){
-      _this.fetchNotes(callback);
+      self.fetchNotes(callback);
     });
   };
   // in NotesController
   $scope.deleteNote = function() {
-    NotesBackend.deleteNote($scope.note, _this.refreshNotes);
+    NotesBackend.deleteNote($scope.note, self.refreshNotes);
   };
 ```
 
@@ -50,7 +50,7 @@ Note that when we delete the currently-loaded note, it disappears from the sideb
 
 ```javascript
   $scope.deleteNote = function() {
-    NotesBackend.deleteNote($scope.note, _this.refreshNotes);
+    NotesBackend.deleteNote($scope.note, self.refreshNotes);
     this.clearNote();
   };
 ```

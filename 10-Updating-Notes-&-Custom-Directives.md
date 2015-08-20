@@ -13,10 +13,10 @@ _app/notes/notes.js_
 ```javascript
   $scope.commit = function() {
     if ($scope.note.id) {
-      NotesBackend.updateNote($scope.note, _this.refreshNotes);
+      NotesBackend.updateNote($scope.note, self.refreshNotes);
     }
     else {
-      NotesBackend.postNote($scope.note, _this.refreshNotes);
+      NotesBackend.postNote($scope.note, self.refreshNotes);
     }
   };
 ```
@@ -25,12 +25,12 @@ We haven't implemented `NotesBackend.updateNote()`, so let's do that now. It nee
 
 ```javascript
   this.updateNote = function(noteData, callback) {
-    var _this = this;
+    var self = this;
     $http.put(nevernoteBasePath + 'notes/' + noteData.id, {
       api_key: apiKey,
       note: noteData
     }).success(function(newNoteData){
-      _this.fetchNotes(callback);
+      self.fetchNotes(callback);
     });
   };
 ```
@@ -49,12 +49,12 @@ _app/notes/notes.js_
   };
 
   this.updateNote = function(noteData, callback) {
-    var _this = this;
+    var self = this;
     $http.put(nevernoteBasePath + 'notes/' + noteData.id, {
       api_key: apiKey,
       note: noteData
     }).success(function(newNoteData){
-      _this.replaceNote(newNoteData.note, callback);
+      self.replaceNote(newNoteData.note, callback);
     });
   };
 ```
@@ -112,10 +112,10 @@ Here's a first pass:
 _app/notes/notes.js_
 
 ```js
-  $scope.note = NotesBackend.postNote($scope.note, _this.refreshNotes);
+  $scope.note = NotesBackend.postNote($scope.note, self.refreshNotes);
 ...
   this.postNote = function(noteData, callback) {
-    var _this = this;
+    var self = this;
     var note;
     $http.post(nevernoteBasePath + 'notes', {
       api_key: apiKey,
@@ -133,7 +133,7 @@ For some reason, this isn't working. Let's break out the `debugger` and take a c
 
 ```js
   this.postNote = function(noteData, callback) {
-    var _this = this;
+    var self = this;
     var note;
     $http.post(nevernoteBasePath + 'notes', {
       api_key: apiKey,
@@ -161,7 +161,7 @@ Let's update our callback function (`refreshNotes`) to set `$scope.note` if a si
 _app/notes/notes.js_
 ```js
   this.postNote = function(noteData, callback) {
-    var _this = this;
+    var self = this;
     $http.post(nevernoteBasePath + 'notes', {
       api_key: apiKey,
       note: noteData
@@ -177,7 +177,7 @@ _app/notes/notes.js_
     if (note) {
       $scope.note = note;
     }
-    _this.sidebarScope().notes = notes;
+    self.sidebarScope().notes = notes;
   };
 ```
 
@@ -188,7 +188,7 @@ Now when you edit a note immediately after creating it, the note will be updated
     if (note) {
       $scope.note = this.cloneNote(note);
     }
-    _this.sidebarScope().notes = notes;
+    self.sidebarScope().notes = notes;
   };
 ```
 
