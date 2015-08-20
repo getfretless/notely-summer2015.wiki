@@ -1,7 +1,7 @@
 ## Google Fonts
 Let's add a pair of Google fonts to our project. Rather than actually add the font files directly to our project, we'll just hotlink it from a CDN (Content Delivery Network) since Google so graciously provides one.
 
-Add the stylesheet link just above `app.js` in the header of the index page.
+Add the stylesheet link just above `app.css` in the header of the index page.
 _app/index.html_
 
 ```html

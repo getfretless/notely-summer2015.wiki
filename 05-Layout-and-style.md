@@ -8,10 +8,10 @@ _app/index.html_
 
 ```html
 <!DOCTYPE html>
-<!--[if lt IE 7]>      <html lang="en" ng-app="notely" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if IE 7]>         <html lang="en" ng-app="notely" class="no-js lt-ie9 lt-ie8"> <![endif]-->
-<!--[if IE 8]>         <html lang="en" ng-app="notely" class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]><!--> <html lang="en" ng-app="notely" class="no-js"> <!--<![endif]-->
+<!--[if lt IE 7]>      <html lang="en" ng-app="myApp" class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html lang="en" ng-app="myApp" class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html lang="en" ng-app="myApp" class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html lang="en" ng-app="myApp" class="no-js"> <!--<![endif]-->
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -76,9 +76,11 @@ _app/index.html_
   <script src="components/version/version.js"></script>
   <script src="components/version/version-directive.js"></script>
   <script src="components/version/interpolate-filter.js"></script>
-  <script src="bower_components/bootstrap/dist/js/bootstrap.min.js">
+  <script src="bower_components/jquery/dist/jquery.min.js"></script>
+  <script src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
 </body>
 </html>
+
 ```
 
 Update `app.css` with some nice styles:
@@ -113,10 +115,10 @@ header .well {
 h1, h2, h3, h4, h5 {
   font-family: Merriweather;
   font-weight: 300;
-  color: #2dbe60; }
+  color: #FE5F55; }
 
 a:link, a:visited, a:hover, a:active {
-  color: #2dbe60; }
+  color: #FE5F55; }
 
 .bootsy_text_area {
   width: 100%;
@@ -141,7 +143,7 @@ input#note_title {
   border: none;
   font-size: 200%;
   font-family: Merriweather;
-  color: #2dbe60;
+  color: #FE5F55;
   font-weight: 300;
   width: 100%; }
   input#note_title:focus {
@@ -164,7 +166,7 @@ ul#notes {
       border-top: none; }
     ul#notes li:hover {
       color: white;
-      background-color: #2dbe60; }
+      background-color: #FE5F55; }
       ul#notes li:hover .note-title {
         color: white; }
     ul#notes li .note-title {
@@ -185,7 +187,7 @@ ul#notes {
   padding: 0.25em; }
 
 #welcome h1 {
-  color: #2dbe60; }
+  color: #FE5F55; }
 #welcome main {
   margin: 0 auto;
   width: 360px; }
